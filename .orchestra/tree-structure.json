@@ -1,0 +1,57 @@
+{
+  "version": "1.0.0",
+  "updated": "2025-11-05T00:00:00Z",
+  "project": "ec-shop",
+  "orchestration": {
+    "L0": {
+      "id": "L0-MASTER",
+      "name": "Master Orchestrator",
+      "location": "C:/Users/81905",
+      "role": "全体統括・タスク分解・エージェント管理",
+      "status": "active"
+    },
+    "L1": [
+      {
+        "id": "L1-INFRA-001",
+        "name": "Infrastructure Setup",
+        "worktree": "C:/Users/81905/ec-shop-worktrees/infra",
+        "branch": "feature/infra-setup",
+        "status": "ready",
+        "priority": "highest",
+        "dependencies": [],
+        "provides": ["Next.js基盤", "Firebase設定", "ディレクトリ構造", "型定義"],
+        "instruction": ".orchestra/agents/L1/L1-INFRA-001/instruction.md"
+      }
+    ],
+    "L2": []
+  },
+  "branches": {
+    "main": {
+      "description": "本番安定版",
+      "protected": true
+    },
+    "develop": {
+      "description": "開発統合ブランチ",
+      "agents": []
+    },
+    "feature/infra-setup": {
+      "description": "プロジェクト基盤セットアップ",
+      "agent": "L1-INFRA-001",
+      "status": "ready"
+    }
+  },
+  "worktrees": {
+    "infra": {
+      "path": "C:/Users/81905/ec-shop-worktrees/infra",
+      "branch": "feature/infra-setup",
+      "agent": "L1-INFRA-001"
+    }
+  },
+  "dependencies": {
+    "L1-INFRA-001": {
+      "depends_on": [],
+      "required_by": ["L1-UI-001", "L1-AUTH-001", "L1-PRODUCT-001", "L1-CHECKOUT-001"]
+    }
+  },
+  "notes": "L1-INFRA-001 起動準備完了。このエージェント完了後、4つのエージェントが並列起動可能。"
+}
